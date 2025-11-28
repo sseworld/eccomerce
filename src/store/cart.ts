@@ -29,7 +29,7 @@ export const useProductCart = create<State & Actions>()(
       products: [],
       allQuantity: 0,
       total: 0,
-      
+
       addToCart: (newProduct) => {
         set((state) => {
           const cartItem = state.products.find(
@@ -47,6 +47,7 @@ export const useProductCart = create<State & Actions>()(
           return { products: [...state.products] };
         });
       },
+
       clearCart: () => {
         set((state: any) => {
           return {
@@ -56,6 +57,7 @@ export const useProductCart = create<State & Actions>()(
           };
         });
       },
+
       removeFromCart: (id) => {
         set((state) => {
           state.products = state.products.filter(
@@ -81,6 +83,7 @@ export const useProductCart = create<State & Actions>()(
           };
         });
       },
+
       updateCartAmount: (id, amount) => {
         set((state) => {
           const cartItem = state.products.find((item) => item.id === id);

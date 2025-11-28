@@ -22,8 +22,8 @@ import NotificationBell from "./NotificationBell";
 import HeartElement from "./HeartElement";
 import { signOut, useSession } from "next-auth/react";
 import toast from "react-hot-toast";
-import { useWishlistStore } from "@/app/_zustand/wishlistStore";
 import apiClient from "@/lib/api";
+import { useWishlistStore } from "@/store/wishlist";
 
 const Header = () => {
   const { data: session, status } = useSession();
@@ -49,8 +49,6 @@ const Header = () => {
       slug: string;
       stockAvailabillity: number;
     }[] = [];
-
-    return; // temporary disable wishlist fetching while the issue is being resolved
 
     wishlist.map((item: any) =>
       productArray.push({

@@ -3,13 +3,12 @@
 
 // Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider      = "mongodb"
+  provider = "mongodb"
 }
 
 model Product {
@@ -17,9 +16,9 @@ model Product {
   slug           String                   @unique
   title          String
   mainImage      String
+  description    String?
   price          Int                      @default(0)
   rating         Int                      @default(0)
-  description    String
   manufacturer   String
   inStock        Int                      @default(1)
   categoryId     String                   @db.ObjectId

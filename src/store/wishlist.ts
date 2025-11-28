@@ -14,7 +14,7 @@ export type Actions = {
 export const useWishlistStore = create<State & Actions>((set) => ({
   wishlist: [],
   wishQuantity: 0,
-  
+
   addToWishlist: (product) => {
     set((state) => {
       const productInWishlist = state.wishlist.find(
@@ -22,26 +22,40 @@ export const useWishlistStore = create<State & Actions>((set) => ({
       );
 
       if (productInWishlist === undefined) {
-        return { wishlist: [...state.wishlist, product], wishQuantity: state.wishlist.length };
+        return {
+          wishlist: [...state.wishlist, product],
+          wishQuantity: state.wishlist.length,
+        };
       } else {
-        return { wishlist: [...state.wishlist], wishQuantity: state.wishlist.length };
+        return {
+          wishlist: [...state.wishlist],
+          wishQuantity: state.wishlist.length,
+        };
       }
     });
   },
+
   removeFromWishlist: (id) => {
     set((state) => {
       const productInWishlist = state.wishlist.find((item) => id === item.id);
 
       if (productInWishlist === undefined) {
-        return { wishlist: [...state.wishlist], wishQuantity: state.wishlist.length };
+        return {
+          wishlist: [...state.wishlist],
+          wishQuantity: state.wishlist.length,
+        };
       } else {
         const newWishlist = state.wishlist.filter((item) => item.id !== id);
-        return { wishlist: [...newWishlist], wishQuantity: state.wishlist.length };
+        return {
+          wishlist: [...newWishlist],
+          wishQuantity: state.wishlist.length,
+        };
       }
     });
   },
+
   setWishlist: (wishlist: ProductInWishlist[]) => {
-    set((state) => {      
+    set((state) => {
       return { wishlist: [...wishlist], wishQuantity: wishlist.length };
     });
   },

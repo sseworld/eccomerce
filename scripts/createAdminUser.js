@@ -47,7 +47,6 @@ async function createAdminUser() {
     // Create admin user
     const adminUser = await prisma.user.create({
       data: {
-        id: userId,
         email: email,
         password: hashedPassword,
         role: "admin",

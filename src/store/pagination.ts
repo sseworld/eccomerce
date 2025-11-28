@@ -18,6 +18,7 @@ export const usePaginationStore = create<State & Actions>((set) => ({
       return { page: state.page };
     });
   },
+
   decrementPage: () => {
     set((state) => {
       if (state.page !== 1) {
